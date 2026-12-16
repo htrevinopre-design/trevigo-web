@@ -20,7 +20,7 @@ export default function DatosIndexPage() {
             className="flex items-center gap-2 text-steel-500 text-xs mb-6"
             aria-label="Breadcrumb"
           >
-            <Link href="/" className="hover:text-steel-300 transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-steel-300 transition-colors">
               Inicio
             </Link>
             <span>/</span>
@@ -49,7 +49,7 @@ export default function DatosIndexPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {DATOS.map((d) => (
-              <Link
+              <Link prefetch={false}
                 key={d.slug}
                 href={`/datos/${d.slug}`}
                 className="bg-white border border-steel-200 rounded-xl p-7 hover:shadow-md hover:border-navy-300 transition-all group flex flex-col"

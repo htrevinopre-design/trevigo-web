@@ -88,7 +88,7 @@ export default function IndustriasPage() {
       <section className="bg-navy-950 pt-[100px]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <nav className="flex items-center gap-2 text-steel-500 text-xs mb-8">
-            <Link href="/" className="hover:text-steel-300">Inicio</Link>
+            <Link prefetch={false} href="/" className="hover:text-steel-300">Inicio</Link>
             <span>/</span>
             <span className="text-steel-300">Industrias</span>
           </nav>
@@ -109,7 +109,7 @@ export default function IndustriasPage() {
             {INDUSTRIES.map((ind) => {
               const theme = INDUSTRY_THEME[ind.slug] ?? DEFAULT_THEME;
               return (
-                <Link
+                <Link prefetch={false}
                   key={ind.slug}
                   href={`/industrias/${ind.slug}`}
                   className={`bg-white border border-steel-200 rounded-lg overflow-hidden hover:shadow-md transition-all group flex flex-col ${theme.cardHover}`}

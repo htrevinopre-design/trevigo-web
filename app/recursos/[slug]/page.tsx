@@ -19,6 +19,10 @@ const allProducts = PRODUCT_CATEGORIES.flatMap((cat) =>
   )
 );
 
+// Solo se sirven las páginas generadas en build; slugs desconocidos → 404 (evita
+// que bots generen y lean entradas ISR nuevas).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
 }
@@ -141,9 +145,9 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       <section className="bg-navy-950 pt-[100px]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <nav className="flex items-center gap-2 text-steel-500 text-xs mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
+            <Link prefetch={false} href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link href="/recursos" className="hover:text-steel-300 transition-colors">Recursos</Link>
+            <Link prefetch={false} href="/recursos" className="hover:text-steel-300 transition-colors">Recursos</Link>
             <span>/</span>
             <span className="text-steel-300 truncate">{article.category}</span>
           </nav>
@@ -265,13 +269,13 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             {article.cta.description}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
+            <Link prefetch={false}
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors"
             >
               Solicitar cotización
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/recursos"
               className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 font-bold text-sm uppercase tracking-wide transition-colors"
             >

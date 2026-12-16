@@ -13,7 +13,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-3 mb-5">
+            <Link prefetch={false} href="/" className="flex items-center gap-3 mb-5">
               <div className="w-10 h-10 rounded-lg overflow-hidden bg-white flex items-center justify-center">
                 <Image src="/logo.png" alt="Trevigo" width={40} height={40} className="object-contain" />
               </div>
@@ -69,7 +69,7 @@ export default function Footer() {
                 { label: "Aditivos para Lubricantes", href: "/productos/linea/aditivos-lubricantes" },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <Link prefetch={false}
                     href={link.href}
                     className="text-navy-400 hover:text-navy-200 text-sm transition-colors"
                   >
@@ -98,7 +98,7 @@ export default function Footer() {
                 { label: "Ingeniería y Asesoría", href: "/servicios#ingenieria-asesoria" },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <Link prefetch={false}
                     href={link.href}
                     className="text-navy-400 hover:text-navy-200 text-sm transition-colors"
                   >
@@ -241,10 +241,10 @@ export default function Footer() {
             © {currentYear} {COMPANY.legalName}. Todos los derechos reservados.
           </p>
           <div className="flex gap-4">
-            <Link href="/aviso-privacidad" className="text-navy-500 hover:text-navy-300 text-xs transition-colors">
+            <Link prefetch={false} href="/aviso-privacidad" className="text-navy-500 hover:text-navy-300 text-xs transition-colors">
               Aviso de Privacidad
             </Link>
-            <Link href="/terminos" className="text-navy-500 hover:text-navy-300 text-xs transition-colors">
+            <Link prefetch={false} href="/terminos" className="text-navy-500 hover:text-navy-300 text-xs transition-colors">
               Términos de Uso
             </Link>
           </div>

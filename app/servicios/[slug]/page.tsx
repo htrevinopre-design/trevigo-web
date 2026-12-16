@@ -28,6 +28,10 @@ const allProducts = PRODUCT_CATEGORIES.flatMap((cat) =>
 
 const allServices = [...SERVICES_METALES, ...SERVICES_AGUAS];
 
+// Solo se sirven las páginas generadas en build; slugs desconocidos → 404 (evita
+// que bots generen y lean entradas ISR nuevas).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return SERVICES_CONTENT.map((s) => ({ slug: s.slug }));
 }
@@ -132,9 +136,9 @@ export default function ServicioPage({ params }: { params: { slug: string } }) {
       <section className="bg-navy-950 pt-[100px]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <nav className="flex items-center gap-2 text-steel-500 text-xs mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
+            <Link prefetch={false} href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link href="/servicios" className="hover:text-steel-300 transition-colors">Servicios</Link>
+            <Link prefetch={false} href="/servicios" className="hover:text-steel-300 transition-colors">Servicios</Link>
             <span>/</span>
             <span className="text-steel-300 truncate">{baseService?.name ?? content.title}</span>
           </nav>
@@ -225,7 +229,7 @@ export default function ServicioPage({ params }: { params: { slug: string } }) {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {relatedProducts.map((p) => (
-                <Link
+                <Link prefetch={false}
                   key={p.id}
                   href={`/productos/${p.id}`}
                   className="bg-white border border-steel-200 rounded-xl p-5 hover:shadow-md hover:border-navy-300 transition-all group"
@@ -261,7 +265,7 @@ export default function ServicioPage({ params }: { params: { slug: string } }) {
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {relatedIndustries.map((ind) => (
-                <Link
+                <Link prefetch={false}
                   key={ind.id}
                   href={`/industrias/${ind.slug}`}
                   className="bg-steel-50 border border-steel-200 rounded-lg p-4 hover:border-orange-300 hover:bg-white hover:shadow-sm transition-all group flex items-center gap-3"
@@ -293,7 +297,7 @@ export default function ServicioPage({ params }: { params: { slug: string } }) {
               <div className="w-10 h-1 bg-orange-500 mb-8" />
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {relatedCases.map((c) => (
-                  <Link
+                  <Link prefetch={false}
                     key={c.id}
                     href="/casos-de-exito"
                     className="bg-steel-50 border border-steel-200 rounded-xl p-6 hover:bg-white hover:border-orange-300 hover:shadow-md transition-all group"
@@ -340,13 +344,13 @@ export default function ServicioPage({ params }: { params: { slug: string } }) {
             propuesta y resultados medibles desde la primera reunión.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
+            <Link prefetch={false}
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors"
             >
               Solicitar cotización
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/servicios"
               className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 font-bold text-sm uppercase tracking-wide transition-colors"
             >

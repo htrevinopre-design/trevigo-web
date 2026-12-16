@@ -5,6 +5,10 @@ import { COMPANY } from "@/lib/data";
 import { SERVICES_EN, getServiceEN } from "@/lib/services-content-en";
 import { EnHeader, EnFooter } from "@/components/EnChrome";
 
+// Solo se sirven las páginas generadas en build; slugs desconocidos → 404 (evita
+// que bots generen y lean entradas ISR nuevas).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return SERVICES_EN.map((s) => ({ slug: s.slug }));
 }
@@ -74,7 +78,7 @@ export default function EnServicePage({ params }: { params: { slug: string } }) 
         <section className="bg-steel-50 border-b border-steel-200">
           <div className="max-w-4xl mx-auto px-4 py-12">
             <p className="text-navy-600 font-semibold text-xs uppercase tracking-widest mb-3">
-              <Link href="/en" className="hover:underline">English</Link> · Metal Finishing Services
+              <Link prefetch={false} href="/en" className="hover:underline">English</Link> · Metal Finishing Services
             </p>
             <h1 className="text-3xl md:text-4xl font-bold text-navy-900 leading-tight">{s.title}</h1>
             <p className="mt-4 text-lg text-steel-600">{s.intro}</p>
@@ -118,7 +122,7 @@ export default function EnServicePage({ params }: { params: { slug: string } }) 
               Get a no-cost process diagnosis from our bilingual technical team — we answer
               in English within one business day.
             </p>
-            <Link
+            <Link prefetch={false}
               href="/en#contact"
               className="inline-block mt-4 bg-navy-700 hover:bg-navy-600 text-white rounded px-6 py-3 font-semibold transition-colors"
             >

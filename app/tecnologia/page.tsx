@@ -93,7 +93,7 @@ export default function TecnologiaPage() {
                   </h2>
                   <p className="text-steel-500 font-semibold text-base mb-5">{t.tagline}</p>
                   <p className="text-steel-600 text-sm leading-relaxed mb-7">{t.desc}</p>
-                  <Link
+                  <Link prefetch={false}
                     href={t.href}
                     className={`inline-flex items-center justify-center gap-2 ${t.ctaClass} text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors`}
                   >
@@ -144,7 +144,7 @@ export default function TecnologiaPage() {
             Cuéntanos qué corre en tu planta y te decimos qué herramienta
             aplica — con demo guiada y sin compromiso.
           </p>
-          <Link
+          <Link prefetch={false}
             href="/contacto"
             className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-10 py-5 font-black text-base uppercase tracking-wide transition-colors"
           >

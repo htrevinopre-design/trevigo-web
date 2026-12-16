@@ -308,7 +308,7 @@ export default function ProductCotizaForm({ productName, sku, formats }: Props) 
 
         <p className="text-steel-400 text-[10px] text-center leading-relaxed">
           Al enviar aceptas nuestro{" "}
-          <Link href="/aviso-privacidad" className="text-navy-500 hover:underline">
+          <Link prefetch={false} href="/aviso-privacidad" className="text-navy-500 hover:underline">
             Aviso de Privacidad
           </Link>
           .

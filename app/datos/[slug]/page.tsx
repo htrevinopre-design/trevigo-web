@@ -9,6 +9,10 @@ import AuthorBlock from "@/components/AuthorBlock";
 import ShareButtons from "@/components/ShareButtons";
 import { Icon } from "@/components/Icon";
 
+// Solo se sirven las páginas generadas en build; slugs desconocidos → 404 (evita
+// que bots generen y lean entradas ISR nuevas).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return DATOS.map((d) => ({ slug: d.slug }));
 }
@@ -136,11 +140,11 @@ export default function DatoPage({ params }: { params: { slug: string } }) {
             className="flex items-center gap-2 text-steel-500 text-xs mb-6"
             aria-label="Breadcrumb"
           >
-            <Link href="/" className="hover:text-steel-300 transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-steel-300 transition-colors">
               Inicio
             </Link>
             <span>/</span>
-            <Link href="/datos" className="hover:text-steel-300 transition-colors">
+            <Link prefetch={false} href="/datos" className="hover:text-steel-300 transition-colors">
               Datos
             </Link>
             <span>/</span>
@@ -382,7 +386,7 @@ export default function DatoPage({ params }: { params: { slug: string } }) {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {dato.internalLinks.map((link, i) => (
-              <Link
+              <Link prefetch={false}
                 key={i}
                 href={link.href}
                 className="bg-steel-50 border border-steel-200 rounded-xl p-5 hover:bg-white hover:border-navy-300 hover:shadow-sm transition-all group"
@@ -416,13 +420,13 @@ export default function DatoPage({ params }: { params: { slug: string } }) {
             costo en todo Nuevo León.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
+            <Link prefetch={false}
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors"
             >
               Contactar a un asesor técnico
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/datos"
               className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 font-bold text-sm uppercase tracking-wide transition-colors"
             >

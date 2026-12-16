@@ -81,7 +81,7 @@ export default function RecursosPage() {
                   <p className="text-steel-500 text-sm leading-relaxed mb-5 flex-1">
                     {article.excerpt}
                   </p>
-                  <Link
+                  <Link prefetch={false}
                     href={`/recursos/${article.slug}`}
                     className="inline-flex items-center gap-1 text-navy-600 font-black text-xs uppercase tracking-wide hover:text-navy-800 transition-colors mt-auto"
                   >
@@ -104,7 +104,7 @@ export default function RecursosPage() {
             Nuestro equipo de ingenieros visita tu planta sin costo, analiza tu
             proceso y propone soluciones químicas a la medida.
           </p>
-          <Link
+          <Link prefetch={false}
             href="/contacto"
             className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors"
           >

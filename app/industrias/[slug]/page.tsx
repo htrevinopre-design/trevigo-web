@@ -11,6 +11,10 @@ interface Props {
   params: { slug: string };
 }
 
+// Solo se sirven las páginas generadas en build; slugs desconocidos → 404 (evita
+// que bots generen y lean entradas ISR nuevas).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return INDUSTRIES.map((ind) => ({ slug: ind.slug }));
 }
@@ -106,9 +110,9 @@ export default function IndustriaPage({ params }: Props) {
       <section className="bg-navy-950 pt-[100px]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <nav className="flex items-center gap-2 text-steel-500 text-xs mb-8" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
+            <Link prefetch={false} href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link href="/industrias" className="hover:text-steel-300 transition-colors">Industrias</Link>
+            <Link prefetch={false} href="/industrias" className="hover:text-steel-300 transition-colors">Industrias</Link>
             <span>/</span>
             <span className="text-steel-300">{industry.name}</span>
           </nav>
@@ -128,11 +132,11 @@ export default function IndustriaPage({ params }: Props) {
                 {industry.heroText}
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/contacto"
+                <Link prefetch={false} href="/contacto"
                   className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 font-black text-sm uppercase tracking-wide transition-colors">
                   Solicitar cotización
                 </Link>
-                <Link href="/productos"
+                <Link prefetch={false} href="/productos"
                   className="inline-flex items-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-6 py-3 font-bold text-sm uppercase tracking-wide transition-colors">
                   Ver catálogo
                 </Link>
@@ -177,7 +181,7 @@ export default function IndustriaPage({ params }: Props) {
                 const theme = CATEGORY_THEME[catId] ?? CATEGORY_THEME["tratamiento-metales"];
                 const isSaco = product.formats.length === 1 && product.formats[0].name === "saco";
                 return (
-                  <Link key={product.id} href={`/productos/${product.id}`}
+                  <Link prefetch={false} key={product.id} href={`/productos/${product.id}`}
                     className={`bg-white border border-steel-200 rounded-lg overflow-hidden hover:shadow-md transition-all group flex flex-col ${theme.cardHover}`}>
 
                     {/* Category label strip */}
@@ -226,7 +230,7 @@ export default function IndustriaPage({ params }: Props) {
             </div>
 
             <div className="mt-10 text-center">
-              <Link href="/productos"
+              <Link prefetch={false} href="/productos"
                 className="inline-flex items-center gap-2 border-2 border-navy-500 text-navy-600 hover:bg-navy-500 hover:text-white px-8 py-3 font-black text-sm uppercase tracking-wide transition-colors">
                 Ver catálogo completo
               </Link>
@@ -267,7 +271,7 @@ export default function IndustriaPage({ params }: Props) {
                     <p className="text-steel-500 text-sm leading-relaxed mb-5 line-clamp-4">
                       {service.description}
                     </p>
-                    <Link href={`/servicios#${service.id}`}
+                    <Link prefetch={false} href={`/servicios#${service.id}`}
                       className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-navy-500 hover:bg-navy-600 text-white transition-colors">
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
@@ -279,7 +283,7 @@ export default function IndustriaPage({ params }: Props) {
             </div>
 
             <div className="mt-10 text-center">
-              <Link href="/servicios"
+              <Link prefetch={false} href="/servicios"
                 className="inline-flex items-center gap-2 border-2 border-navy-500 text-navy-600 hover:bg-navy-500 hover:text-white px-8 py-3 font-black text-sm uppercase tracking-wide transition-colors">
                 Ver todos los servicios
               </Link>
@@ -304,7 +308,7 @@ export default function IndustriaPage({ params }: Props) {
               <div className="w-12 h-1 bg-orange-500 mb-8" />
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {relatedCases.map((c) => (
-                  <Link
+                  <Link prefetch={false}
                     key={c.id}
                     href="/casos-de-exito"
                     className="bg-steel-50 border border-steel-200 rounded-xl p-6 hover:bg-white hover:border-orange-300 hover:shadow-md transition-all group"
@@ -354,7 +358,7 @@ export default function IndustriaPage({ params }: Props) {
             Visitamos tu planta sin costo. Evaluamos tus procesos y te proponemos la solución química adecuada para tu industria.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contacto"
+            <Link prefetch={false} href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors">
               Solicitar asesoría técnica
             </Link>

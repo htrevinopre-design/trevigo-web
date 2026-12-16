@@ -41,7 +41,7 @@ export default function CTASection({
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
+          <Link prefetch={false}
             href={primaryCTA.href}
             className="bg-orange-500 hover:bg-orange-400 text-white px-8 py-4 rounded-xl font-bold text-base transition-all shadow-lg hover:-translate-y-0.5"
           >

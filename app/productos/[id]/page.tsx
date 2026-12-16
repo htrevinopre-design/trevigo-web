@@ -23,6 +23,10 @@ const allProducts = PRODUCT_CATEGORIES.flatMap((cat) =>
   )
 );
 
+// Solo se sirven las páginas generadas en build; slugs desconocidos → 404 (evita
+// que bots generen y lean entradas ISR nuevas).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return allProducts.map((p) => ({ id: p.id }));
 }
@@ -195,17 +199,17 @@ export default function ProductoPage({ params }: { params: { id: string } }) {
       <div className="bg-navy-950 pt-[100px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <nav className="flex items-center gap-2 text-steel-500 text-xs flex-wrap" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
+            <Link prefetch={false} href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link href="/productos" className="hover:text-steel-300 transition-colors">Productos</Link>
+            <Link prefetch={false} href="/productos" className="hover:text-steel-300 transition-colors">Productos</Link>
             <span>/</span>
-            <Link href={lineaHref} className="hover:text-steel-300 transition-colors">
+            <Link prefetch={false} href={lineaHref} className="hover:text-steel-300 transition-colors">
               {product.categoryName}
             </Link>
             <span>/</span>
             {subcategoryHref && (
               <>
-                <Link href={subcategoryHref} className="hover:text-steel-300 transition-colors">
+                <Link prefetch={false} href={subcategoryHref} className="hover:text-steel-300 transition-colors">
                   {product.subcategoryName}
                 </Link>
                 <span>/</span>
@@ -485,7 +489,7 @@ export default function ProductoPage({ params }: { params: { id: string } }) {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {related.map((p) => (
-                <Link key={p.id} href={`/productos/${p.id}`}
+                <Link prefetch={false} key={p.id} href={`/productos/${p.id}`}
                   className="bg-white border border-steel-200 rounded-xl p-5 hover:shadow-md hover:border-navy-300 transition-all group">
                   <p className="text-navy-500 text-[10px] font-bold uppercase tracking-wider mb-1">{p.subcategoryName}</p>
                   <h3 className="text-steel-900 font-black text-sm uppercase leading-tight mb-2 group-hover:text-navy-600 transition-colors">
@@ -512,7 +516,7 @@ export default function ProductoPage({ params }: { params: { id: string } }) {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               {relatedIndustries.map((ind) => (
-                <Link
+                <Link prefetch={false}
                   key={ind.id}
                   href={`/industrias/${ind.slug}`}
                   className="bg-steel-50 border border-steel-200 rounded-lg p-4 hover:border-orange-300 hover:bg-white hover:shadow-sm transition-all group flex flex-col items-center text-center"
@@ -540,7 +544,7 @@ export default function ProductoPage({ params }: { params: { id: string } }) {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {relatedArticles.map((a) => (
-                <Link
+                <Link prefetch={false}
                   key={a.slug}
                   href={`/recursos/${a.slug}`}
                   className="bg-white border border-steel-200 rounded-xl p-5 hover:shadow-md hover:border-navy-300 transition-all group"
@@ -579,7 +583,7 @@ export default function ProductoPage({ params }: { params: { id: string } }) {
               </svg>
               Cotizar por WhatsApp
             </a>
-            <Link href="/productos"
+            <Link prefetch={false} href="/productos"
               className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-7 py-3.5 font-bold text-sm uppercase tracking-wide transition-colors">
               Ver más productos
             </Link>

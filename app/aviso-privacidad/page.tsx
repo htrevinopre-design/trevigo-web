@@ -20,7 +20,7 @@ export default function AvisoPrivacidadPage() {
             className="flex items-center gap-2 text-steel-500 text-xs mb-6"
             aria-label="Breadcrumb"
           >
-            <Link href="/" className="hover:text-steel-300 transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-steel-300 transition-colors">
               Inicio
             </Link>
             <span>/</span>

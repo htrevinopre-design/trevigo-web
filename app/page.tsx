@@ -53,14 +53,14 @@ export default function HomePage() {
             Servicio técnico especializado. Entrega en 48h.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contacto"
+            <Link prefetch={false} href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors">
               Solicitar cotización
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
-            <Link href="/productos"
+            <Link prefetch={false} href="/productos"
               className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 font-bold text-sm uppercase tracking-wide transition-colors">
               Ver catálogo de productos
             </Link>
@@ -150,7 +150,7 @@ export default function HomePage() {
                         </span>
                       )}
                     </div>
-                    <Link href={`/productos#${cat.id}`}
+                    <Link prefetch={false} href={`/productos#${cat.id}`}
                       className="block w-full text-center border-2 border-navy-500 text-navy-600 hover:bg-navy-500 hover:text-white py-2.5 text-xs font-black uppercase tracking-wide transition-colors">
                       Ver productos
                     </Link>
@@ -161,7 +161,7 @@ export default function HomePage() {
           </div>
 
           <div className="text-center mt-8">
-            <Link href="/productos"
+            <Link prefetch={false} href="/productos"
               className="inline-flex items-center gap-2 bg-navy-500 hover:bg-navy-600 text-white px-8 py-3.5 font-black text-sm uppercase tracking-wide transition-colors">
               Ver catálogo completo
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -215,7 +215,7 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <Link href="/nosotros"
+              <Link prefetch={false} href="/nosotros"
                 className="inline-flex items-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-6 py-3 font-bold text-sm uppercase tracking-wide transition-colors">
                 Conocer más sobre Trevigo
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -259,7 +259,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {SERVICES.map((service) => (
-              <Link
+              <Link prefetch={false}
                 key={service.id}
                 href={`/servicios#${service.id}`}
                 className="group bg-white border border-steel-200 rounded-lg p-6 hover:border-navy-400 hover:shadow-md transition-all text-center"
@@ -281,7 +281,7 @@ export default function HomePage() {
           </div>
 
           <div className="text-center mt-8">
-            <Link href="/servicios"
+            <Link prefetch={false} href="/servicios"
               className="inline-flex items-center gap-2 border-2 border-navy-500 text-navy-600 hover:bg-navy-500 hover:text-white px-8 py-3.5 font-black text-sm uppercase tracking-wide transition-colors">
               Ver todos los servicios
             </Link>
@@ -300,7 +300,7 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {INDUSTRIES.map((industry) => (
-              <Link key={industry.id} href={`/industrias/${industry.slug}`}
+              <Link prefetch={false} key={industry.id} href={`/industrias/${industry.slug}`}
                 className="group bg-white border border-steel-200 rounded-lg p-6 text-center hover:border-navy-400 hover:shadow-md transition-all">
                 <div className="mb-3 flex justify-center text-navy-700"><EmojiIcon emoji={industry.icon} className="w-10 h-10" /></div>
                 <h3 className="text-steel-800 font-black text-sm uppercase mb-2 group-hover:text-navy-600 transition-colors">
@@ -326,7 +326,7 @@ export default function HomePage() {
             Llevamos 35 años resolviendo retos de manufactura en México. Cuéntanos tu proceso y te hacemos una propuesta técnica sin costo.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Link href="/contacto"
+            <Link prefetch={false} href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors">
               Solicitar cotización
             </Link>

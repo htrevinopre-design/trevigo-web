@@ -57,7 +57,7 @@ export default function IndustriaAutomotrizPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-steel-500 text-xs mb-8" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
+            <Link prefetch={false} href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
             <span>/</span>
             <span className="text-steel-400">Industrias</span>
             <span>/</span>
@@ -79,11 +79,11 @@ export default function IndustriaAutomotrizPage() {
                 Nuevo León produce el 42% de las autopartes de México. Industrias Trevigo lleva 35 años siendo proveedor técnico de la industria automotriz en Monterrey: fosfatado, tratamiento de aguas industriales, inhibidores de corrosión y servicios de superficie.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/contacto"
+                <Link prefetch={false} href="/contacto"
                   className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 font-black text-sm uppercase tracking-wide transition-colors">
                   Solicitar cotización
                 </Link>
-                <Link href="/productos"
+                <Link prefetch={false} href="/productos"
                   className="inline-flex items-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-6 py-3 font-bold text-sm uppercase tracking-wide transition-colors">
                   Ver catálogo
                 </Link>
@@ -151,7 +151,7 @@ export default function IndustriaAutomotrizPage() {
                 <p className="text-steel-400 text-sm leading-relaxed">
                   Las líneas de fosfatado generan efluentes con zinc, manganeso, fosfatos y tensoactivos que requieren tratamiento antes de la descarga. Trevigo suministra coagulantes, floculantes y asesoría técnica para cumplir con NOM-001-SEMARNAT y los requerimientos de tu parque industrial.
                 </p>
-                <Link href="/productos#tratamiento-aguas"
+                <Link prefetch={false} href="/productos#tratamiento-aguas"
                   className="inline-flex items-center gap-1 text-orange-400 text-sm font-bold mt-3 hover:text-orange-300 transition-colors">
                   Ver productos de tratamiento de agua →
                 </Link>
@@ -180,7 +180,7 @@ export default function IndustriaAutomotrizPage() {
                 <article key={product.id} className="bg-white border border-steel-200 rounded-xl p-6 hover:shadow-md hover:border-navy-300 transition-all">
                   <h3 className="text-steel-900 font-black text-sm uppercase mb-2">{product.name}</h3>
                   <p className="text-steel-500 text-sm leading-relaxed mb-4">{product.shortDescription}</p>
-                  <Link href={`/productos#${product.id}`}
+                  <Link prefetch={false} href={`/productos#${product.id}`}
                     className="inline-flex items-center gap-1 text-navy-500 text-xs font-black uppercase tracking-wide hover:text-navy-700 transition-colors">
                     Ver ficha técnica →
                   </Link>
@@ -189,7 +189,7 @@ export default function IndustriaAutomotrizPage() {
             </div>
 
             <div className="mt-8 text-center">
-              <Link href="/productos"
+              <Link prefetch={false} href="/productos"
                 className="inline-flex items-center gap-2 border-2 border-navy-500 text-navy-600 hover:bg-navy-500 hover:text-white px-8 py-3 font-black text-sm uppercase tracking-wide transition-colors">
                 Ver catálogo completo
               </Link>
@@ -215,7 +215,7 @@ export default function IndustriaAutomotrizPage() {
             Visitamos tu línea de pretratamiento sin costo. Evaluamos tus baños, análisis de proceso y te proponemos mejoras con impacto medible en tu operación.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contacto"
+            <Link prefetch={false} href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors">
               Agendar visita técnica
             </Link>

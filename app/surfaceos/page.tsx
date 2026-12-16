@@ -145,13 +145,13 @@ export default function SurfaceOSPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link
+                <Link prefetch={false}
                   href="/contacto"
                   className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors"
                 >
                   Agendar demo guiada
                 </Link>
-                <Link
+                <Link prefetch={false}
                   href="/tecnologia"
                   className="inline-flex items-center justify-center gap-2 border-2 border-steel-300 hover:border-navy-500 text-steel-700 hover:text-navy-700 px-8 py-4 font-bold text-sm uppercase tracking-wide transition-colors"
                 >
@@ -389,7 +389,7 @@ export default function SurfaceOSPage() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Link
+            <Link prefetch={false}
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-10 py-5 font-black text-base uppercase tracking-wide transition-colors"
             >

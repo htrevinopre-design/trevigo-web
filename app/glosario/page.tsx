@@ -89,7 +89,7 @@ export default function GlosarioPage() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {entries.map((entry) => (
-                    <Link
+                    <Link prefetch={false}
                       key={entry.slug}
                       href={`/glosario/${entry.slug}`}
                       className="bg-white border border-steel-200 rounded-xl p-5 hover:shadow-md hover:border-navy-300 transition-all group"
@@ -123,13 +123,13 @@ export default function GlosarioPage() {
             Te ayudamos a elegir el producto y proceso correcto para tu caso.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
+            <Link prefetch={false}
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors"
             >
               Solicitar asesoría técnica
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/recursos"
               className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 font-bold text-sm uppercase tracking-wide transition-colors"
             >

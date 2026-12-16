@@ -13,6 +13,10 @@ import FAQAccordion from "@/components/FAQAccordion";
 import { EmojiIcon } from "@/components/Icon";
 import ProductCard from "@/components/ProductCard";
 
+// Solo se sirven las páginas generadas en build; slugs desconocidos → 404 (evita
+// que bots generen y lean entradas ISR nuevas).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getCategoryContentSlugs().map((id) => ({ id }));
 }
@@ -147,11 +151,11 @@ export default function LineaPage({
             className="flex items-center gap-2 text-steel-500 text-xs mb-8 flex-wrap"
             aria-label="Breadcrumb"
           >
-            <Link href="/" className="hover:text-steel-300 transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-steel-300 transition-colors">
               Inicio
             </Link>
             <span>/</span>
-            <Link
+            <Link prefetch={false}
               href="/productos"
               className="hover:text-steel-300 transition-colors"
             >
@@ -175,7 +179,7 @@ export default function LineaPage({
                 {content.lead}
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link
+                <Link prefetch={false}
                   href="/contacto"
                   className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 font-black text-sm uppercase tracking-wide transition-colors"
                 >
@@ -371,7 +375,7 @@ export default function LineaPage({
                   {sub.name}
                 </h3>
                 {subcategoryHasLanding(sub.id) && (
-                  <Link
+                  <Link prefetch={false}
                     href={`/productos/categoria/${sub.id}`}
                     className="text-orange-600 text-xs font-black uppercase tracking-wide hover:underline"
                   >
@@ -443,7 +447,7 @@ export default function LineaPage({
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {relatedIndustries.map((ind) => (
-                <Link
+                <Link prefetch={false}
                   key={ind.id}
                   href={`/industrias/${ind.slug}`}
                   className="bg-white border border-steel-200 rounded-lg p-4 hover:border-orange-300 hover:shadow-sm transition-all group flex items-center gap-3"
@@ -473,7 +477,7 @@ export default function LineaPage({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {relatedServices.map((s) => (
-                <Link
+                <Link prefetch={false}
                   key={s.slug}
                   href={`/servicios/${s.slug}`}
                   className="bg-steel-50 border border-steel-200 rounded-xl p-5 hover:shadow-md hover:border-navy-300 hover:bg-white transition-all group"
@@ -510,7 +514,7 @@ export default function LineaPage({
             hábiles.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
+            <Link prefetch={false}
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-7 py-3.5 font-black text-sm uppercase tracking-wide transition-colors"
             >

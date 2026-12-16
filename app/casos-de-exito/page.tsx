@@ -88,7 +88,7 @@ export default function CasosDeExitoPage() {
                 <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
                   <h2 className="text-2xl sm:text-3xl font-black text-steel-900 uppercase leading-tight">
                     {c.industrySlug ? (
-                      <Link
+                      <Link prefetch={false}
                         href={`/industrias/${c.industrySlug}`}
                         className="hover:text-orange-600 transition-colors"
                       >
@@ -146,7 +146,7 @@ export default function CasosDeExitoPage() {
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {c.productsUsed.map((p) => (
-                        <Link
+                        <Link prefetch={false}
                           key={p.id}
                           href={`/productos/${p.id}`}
                           className="inline-flex items-center gap-1 bg-white border border-steel-300 hover:border-navy-400 text-steel-700 hover:text-navy-700 text-xs font-bold px-3 py-2 rounded-md transition-colors"
@@ -164,7 +164,7 @@ export default function CasosDeExitoPage() {
                   if (!svc) return null;
                   return (
                     <div className="pt-3 border-t border-steel-100">
-                      <Link
+                      <Link prefetch={false}
                         href={`/servicios/${svc.slug}`}
                         className="inline-flex items-center gap-2 text-navy-600 hover:text-navy-800 text-xs font-black uppercase tracking-wide"
                       >
@@ -191,7 +191,7 @@ export default function CasosDeExitoPage() {
           <div className="w-12 h-1 bg-orange-500 mb-8" />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {INDUSTRIES.map((ind) => (
-              <Link
+              <Link prefetch={false}
                 key={ind.id}
                 href={`/industrias/${ind.slug}`}
                 className="bg-white border border-steel-200 rounded-lg p-4 hover:border-orange-300 hover:shadow-sm transition-all group flex items-center gap-3"
@@ -217,13 +217,13 @@ export default function CasosDeExitoPage() {
             propuesta de solución y resultados medibles desde la primera reunión.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
+            <Link prefetch={false}
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors"
             >
               Agendar visita técnica
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/recursos"
               className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 font-bold text-sm uppercase tracking-wide transition-colors"
             >

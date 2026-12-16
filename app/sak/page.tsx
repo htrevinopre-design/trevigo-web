@@ -330,7 +330,7 @@ export default function SakPage() {
                   className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-400 text-white px-7 py-3.5 font-black text-sm uppercase tracking-wide transition-colors shadow-lg">
                   Ver catálogo completo
                 </a>
-                <Link href="/contacto"
+                <Link prefetch={false} href="/contacto"
                   className="inline-flex items-center gap-2 border-2 border-white/40 hover:border-white text-white px-7 py-3.5 font-bold text-sm uppercase tracking-wide transition-colors">
                   Solicitar cotización
                 </Link>
@@ -433,7 +433,7 @@ export default function SakPage() {
                 </nav>
                 <div className="p-4 border-t border-steel-200 bg-orange-50">
                   <p className="text-orange-700 text-xs font-bold mb-2">¿No encuentras algo?</p>
-                  <Link href="/contacto"
+                  <Link prefetch={false} href="/contacto"
                     className="block text-center bg-orange-500 hover:bg-orange-600 text-white py-2 text-xs font-black uppercase tracking-wide transition-colors">
                     Consultar asesor →
                   </Link>
@@ -515,7 +515,7 @@ export default function SakPage() {
                   <p className="text-steel-400 text-xs">Precios especiales para empresas. Entrega en 48 h área metropolitana de Monterrey.</p>
                 </div>
                 <div className="flex gap-3 shrink-0">
-                  <Link href="/contacto"
+                  <Link prefetch={false} href="/contacto"
                     className="inline-flex items-center gap-1.5 bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 font-black text-xs uppercase tracking-wide transition-colors">
                     Cotizar ahora →
                   </Link>
@@ -567,7 +567,7 @@ export default function SakPage() {
             Un asesor Sak visita tu operación, levanta el inventario de productos que usas actualmente y te presenta una cotización comparativa en menos de 24 horas.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contacto"
+            <Link prefetch={false} href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors">
               Solicitar visita técnica
             </Link>

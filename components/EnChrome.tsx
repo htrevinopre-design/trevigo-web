@@ -9,20 +9,20 @@ export function EnHeader({ esHref }: { esHref: string }) {
   return (
     <header className="bg-navy-900 text-white">
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
-        <Link href="/en" className="font-bold tracking-tight text-lg">
+        <Link prefetch={false} href="/en" className="font-bold tracking-tight text-lg">
           Industrias <span className="text-navy-400">Trevigo</span>
           <span className="block text-[11px] font-normal text-white/60">
             Industrial Chemicals · Monterrey, Mexico
           </span>
         </Link>
         <nav className="flex items-center gap-4 text-sm">
-          <Link href="/en#services" className="text-white/80 hover:text-white transition-colors hidden sm:inline">
+          <Link prefetch={false} href="/en#services" className="text-white/80 hover:text-white transition-colors hidden sm:inline">
             Services
           </Link>
-          <Link href="/en#contact" className="text-white/80 hover:text-white transition-colors hidden sm:inline">
+          <Link prefetch={false} href="/en#contact" className="text-white/80 hover:text-white transition-colors hidden sm:inline">
             Contact
           </Link>
-          <Link
+          <Link prefetch={false}
             href={esHref}
             className="border border-white/30 rounded px-3 py-1.5 text-white/90 hover:bg-white/10 transition-colors"
           >
@@ -86,7 +86,7 @@ export function EnFooter() {
         </div>
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs text-white/40">
-        © {new Date().getFullYear()} {COMPANY.legalName} · <Link href="/" className="hover:text-white/70">Sitio en español</Link>
+        © {new Date().getFullYear()} {COMPANY.legalName} · <Link prefetch={false} href="/" className="hover:text-white/70">Sitio en español</Link>
       </div>
     </footer>
   );

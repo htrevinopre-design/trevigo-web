@@ -35,17 +35,17 @@ function ServiceCTA({ title, body, linkLabel, linkHref, detailSlug }: { title: s
         <p className="text-steel-400 text-sm max-w-lg">{body}</p>
       </div>
       <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-        <Link href={linkHref}
+        <Link prefetch={false} href={linkHref}
           className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 font-black text-sm uppercase tracking-wide transition-colors">
           {linkLabel}
         </Link>
         {detailSlug ? (
-          <Link href={`/servicios/${detailSlug}`}
+          <Link prefetch={false} href={`/servicios/${detailSlug}`}
             className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-6 py-3 font-bold text-sm uppercase tracking-wide transition-colors">
             Ver guía técnica
           </Link>
         ) : (
-          <Link href="/contacto"
+          <Link prefetch={false} href="/contacto"
             className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-6 py-3 font-bold text-sm uppercase tracking-wide transition-colors">
             Contactar asesor
           </Link>
@@ -1058,7 +1058,7 @@ export default function ServiciosPage() {
             Nuestro equipo de ingenieros visita tu planta sin costo, evalúa tu proceso y te propone la solución técnica más adecuada.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Link href="/contacto"
+            <Link prefetch={false} href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors">
               Solicitar visita técnica
             </Link>

@@ -80,13 +80,13 @@ export default function EnHomePage() {
               technical team and 35+ years in the Mexican manufacturing supply chain.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
+              <Link prefetch={false}
                 href="/en#contact"
                 className="bg-navy-700 hover:bg-navy-600 text-white rounded px-6 py-3 font-semibold transition-colors"
               >
                 Talk to our team
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/en#services"
                 className="border border-navy-300 text-navy-700 hover:bg-navy-50 rounded px-6 py-3 font-semibold transition-colors"
               >
@@ -118,7 +118,7 @@ export default function EnHomePage() {
             </p>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {SERVICES_EN.map((s) => (
-                <Link
+                <Link prefetch={false}
                   key={s.slug}
                   href={`/en/services/${s.slug}`}
                   className="bg-white border border-steel-200 rounded-xl p-5 hover:border-navy-300 hover:shadow-sm transition-all group"
@@ -147,7 +147,7 @@ export default function EnHomePage() {
                 testing on your actual effluent to define dosing and cost per cubic meter.
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/en#contact"
               className="inline-block mt-4 md:mt-0 shrink-0 bg-navy-700 hover:bg-navy-600 text-white rounded px-5 py-3 font-semibold transition-colors"
             >

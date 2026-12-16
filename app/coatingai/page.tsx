@@ -164,7 +164,7 @@ export default function CoatingAIPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link
+                <Link prefetch={false}
                   href="/contacto"
                   className="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 font-black text-sm uppercase tracking-wide transition-colors"
                 >
@@ -550,7 +550,7 @@ export default function CoatingAIPage() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Link
+            <Link prefetch={false}
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white px-10 py-5 font-black text-base uppercase tracking-wide transition-colors"
             >

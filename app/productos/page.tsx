@@ -87,7 +87,7 @@ export default function ProductosPage() {
             {PRODUCT_CATEGORIES.map((cat) => {
               const content = CATEGORY_CONTENT[cat.id];
               return (
-                <Link
+                <Link prefetch={false}
                   key={cat.id}
                   href={`/productos/linea/${cat.id}`}
                   className="bg-steel-50 border border-steel-200 rounded-xl p-6 hover:shadow-md hover:border-navy-300 hover:bg-white transition-all group"
@@ -121,7 +121,7 @@ export default function ProductosPage() {
             Nuestro catálogo es amplio y en constante actualización. Contáctanos: un asesor técnico te ayudará a encontrar el producto adecuado para tu proceso.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
+            <Link prefetch={false}
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-3.5 font-black text-sm uppercase tracking-wide transition-colors"
             >

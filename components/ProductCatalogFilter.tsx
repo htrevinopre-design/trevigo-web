@@ -417,7 +417,7 @@ export default function ProductCatalogFilter({ categories }: Props) {
                               product.formats.length === 1 &&
                               product.formats[0].name === "saco";
                             return (
-                              <Link
+                              <Link prefetch={false}
                                 key={product.id}
                                 href={`/productos/${product.id}`}
                                 className={`bg-white border border-steel-200 rounded-lg overflow-hidden hover:shadow-md transition-all group flex flex-col ${theme.cardHover}`}

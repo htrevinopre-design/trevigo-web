@@ -12,6 +12,10 @@ const allProducts = PRODUCT_CATEGORIES.flatMap((cat) =>
   )
 );
 
+// Solo se sirven las páginas generadas en build; slugs desconocidos → 404 (evita
+// que bots generen y lean entradas ISR nuevas).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return GLOSSARY.map((g) => ({ slug: g.slug }));
 }
@@ -106,9 +110,9 @@ export default function GlossaryDetailPage({
       <section className="bg-navy-950 pt-[100px]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <nav className="flex items-center gap-2 text-steel-500 text-xs mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
+            <Link prefetch={false} href="/" className="hover:text-steel-300 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link href="/glosario" className="hover:text-steel-300 transition-colors">Glosario</Link>
+            <Link prefetch={false} href="/glosario" className="hover:text-steel-300 transition-colors">Glosario</Link>
             <span>/</span>
             <span className="text-steel-300 truncate">{entry.term}</span>
           </nav>
@@ -153,7 +157,7 @@ export default function GlossaryDetailPage({
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {relatedTerms.map((t) => (
-                <Link
+                <Link prefetch={false}
                   key={t.slug}
                   href={`/glosario/${t.slug}`}
                   className="bg-white border border-steel-200 rounded-lg p-4 hover:border-navy-300 hover:shadow-sm transition-all group"
@@ -185,7 +189,7 @@ export default function GlossaryDetailPage({
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {relatedProducts.map((p) => (
-                    <Link
+                    <Link prefetch={false}
                       key={p.id}
                       href={`/productos/${p.id}`}
                       className="bg-white border border-steel-200 rounded-xl p-5 hover:shadow-md hover:border-navy-300 transition-all group"
@@ -213,7 +217,7 @@ export default function GlossaryDetailPage({
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {relatedServices.map((s) => (
-                    <Link
+                    <Link prefetch={false}
                       key={s.slug}
                       href={`/servicios/${s.slug}`}
                       className="bg-steel-50 border border-steel-200 rounded-xl p-5 hover:bg-white hover:border-navy-300 transition-all group"
@@ -238,7 +242,7 @@ export default function GlossaryDetailPage({
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {relatedArticles.map((a) => (
-                    <Link
+                    <Link prefetch={false}
                       key={a.slug}
                       href={`/recursos/${a.slug}`}
                       className="bg-white border border-steel-200 rounded-xl p-5 hover:shadow-md hover:border-orange-300 transition-all group"
@@ -269,13 +273,13 @@ export default function GlossaryDetailPage({
             Visita técnica sin costo en Nuevo León y norte de México.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
+            <Link prefetch={false}
               href="/contacto"
               className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-7 py-3 font-black text-sm uppercase tracking-wide transition-colors"
             >
               Agendar visita técnica
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/glosario"
               className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-7 py-3 font-bold text-sm uppercase tracking-wide transition-colors"
             >

@@ -171,7 +171,7 @@ export default function Navigation() {
           <div className="flex items-center justify-between h-14">
 
             {/* Logo */}
-            <Link href="/" className="flex items-center shrink-0" onClick={() => setActiveMenu(null)}>
+            <Link prefetch={false} href="/" className="flex items-center shrink-0" onClick={() => setActiveMenu(null)}>
               <Image src="/logo.png" alt="Industrias Trevigo" width={80} height={52} className="object-contain" priority />
             </Link>
 
@@ -179,7 +179,7 @@ export default function Navigation() {
             <div className="hidden lg:flex items-center h-full">
 
               {/* PRODUCTOS */}
-              <Link
+              <Link prefetch={false}
                 href="/productos"
                 onMouseEnter={() => setActiveMenu("productos")}
                 onClick={() => setActiveMenu(null)}
@@ -192,7 +192,7 @@ export default function Navigation() {
               </Link>
 
               {/* SERVICIOS */}
-              <Link
+              <Link prefetch={false}
                 href="/servicios"
                 onMouseEnter={() => setActiveMenu("servicios")}
                 onClick={() => setActiveMenu(null)}
@@ -205,7 +205,7 @@ export default function Navigation() {
               </Link>
 
               {/* SAK — special branded link */}
-              <Link
+              <Link prefetch={false}
                 href="/sak"
                 onMouseEnter={() => setActiveMenu(null)}
                 className={`flex items-center gap-1.5 px-4 h-full text-sm font-black border-b-2 transition-all uppercase tracking-wide text-orange-500 hover:text-orange-600 ${isActive("/sak") ? "border-orange-500" : "border-transparent hover:border-orange-500"}`}
@@ -214,7 +214,7 @@ export default function Navigation() {
               </Link>
 
               {/* TECNOLOGÍA — special branded link with dropdown */}
-              <Link
+              <Link prefetch={false}
                 href="/tecnologia"
                 onMouseEnter={() => setActiveMenu("tecnologia")}
                 onClick={() => setActiveMenu(null)}
@@ -227,7 +227,7 @@ export default function Navigation() {
               </Link>
 
               {/* INDUSTRIAS */}
-              <Link
+              <Link prefetch={false}
                 href="/industrias"
                 onMouseEnter={() => setActiveMenu("industrias")}
                 onClick={() => setActiveMenu(null)}
@@ -240,7 +240,7 @@ export default function Navigation() {
               </Link>
 
               {/* RECURSOS dropdown */}
-              <Link
+              <Link prefetch={false}
                 href="/recursos"
                 onMouseEnter={() => setActiveMenu("recursos")}
                 onClick={() => setActiveMenu(null)}
@@ -257,7 +257,7 @@ export default function Navigation() {
                 { label: "Nosotros", href: "/nosotros" },
                 { label: "Contacto", href: "/contacto" },
               ].map((item) => (
-                <Link
+                <Link prefetch={false}
                   key={item.label}
                   href={item.href}
                   onMouseEnter={() => setActiveMenu(null)}
@@ -270,7 +270,7 @@ export default function Navigation() {
 
             {/* CTA + hamburger */}
             <div className="flex items-center gap-3">
-              <Link href="/contacto"
+              <Link prefetch={false} href="/contacto"
                 className="hidden lg:flex items-center gap-2 bg-navy-500 hover:bg-navy-600 text-white px-6 py-2.5 font-bold text-sm uppercase tracking-wide transition-colors"
                 onClick={() => setActiveMenu(null)}
               >
@@ -330,7 +330,7 @@ export default function Navigation() {
                   <ul className="space-y-0.5">
                     {PRODUCTOS_MENU[activeCategory].items.map((item) => (
                       <li key={item.href}>
-                        <Link
+                        <Link prefetch={false}
                           href={item.href}
                           onClick={() => setActiveMenu(null)}
                           className="flex items-center gap-2 py-1.5 text-sm text-steel-600 hover:text-navy-600 group transition-colors"
@@ -341,7 +341,7 @@ export default function Navigation() {
                       </li>
                     ))}
                   </ul>
-                  <Link
+                  <Link prefetch={false}
                     href={PRODUCTOS_MENU[activeCategory].href}
                     onClick={() => setActiveMenu(null)}
                     className="inline-flex items-center gap-1.5 mt-5 text-xs font-black text-navy-500 hover:text-navy-700 uppercase tracking-wide transition-colors"
@@ -366,7 +366,7 @@ export default function Navigation() {
                   </div>
                   {/* CTA bottom */}
                   <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <Link
+                    <Link prefetch={false}
                       href={PRODUCTOS_MENU[activeCategory].href}
                       onClick={() => setActiveMenu(null)}
                       className="flex items-center justify-between text-white text-xs font-bold hover:text-orange-400 transition-colors"
@@ -389,7 +389,7 @@ export default function Navigation() {
 
                 {/* Tratamiento de Metales */}
                 <div>
-                  <Link
+                  <Link prefetch={false}
                     href="/servicios#tratamiento-metales"
                     onClick={() => setActiveMenu(null)}
                     className="flex items-center gap-2 mb-5 group"
@@ -412,7 +412,7 @@ export default function Navigation() {
                       { id: "pavonado", name: "Pavonado", icon: "⚫" },
                     ].map((svc) => (
                       <li key={svc.id}>
-                        <Link
+                        <Link prefetch={false}
                           href={`/servicios#${svc.id}`}
                           onClick={() => setActiveMenu(null)}
                           className="flex items-center gap-2 py-1.5 text-xs text-steel-600 hover:text-navy-600 transition-colors group"
@@ -427,7 +427,7 @@ export default function Navigation() {
 
                 {/* Tratamiento de Aguas */}
                 <div>
-                  <Link
+                  <Link prefetch={false}
                     href="/servicios#tratamiento-aguas"
                     onClick={() => setActiveMenu(null)}
                     className="flex items-center gap-2 mb-5 group"
@@ -440,7 +440,7 @@ export default function Navigation() {
                   <ul className="grid grid-cols-1 gap-y-1 border-l-2 border-steel-100 pl-3">
                     {SERVICES_AGUAS.map((svc) => (
                       <li key={svc.id}>
-                        <Link
+                        <Link prefetch={false}
                           href={`/servicios#${svc.id}`}
                           onClick={() => setActiveMenu(null)}
                           className="flex items-center gap-2 py-1.5 text-xs text-steel-600 hover:text-navy-600 transition-colors group"
@@ -456,7 +456,7 @@ export default function Navigation() {
                   <div className="mt-6 p-4 bg-navy-50 border border-navy-100 rounded-lg">
                     <p className="text-xs text-navy-700 font-semibold mb-2">¿Necesitas una evaluación técnica?</p>
                     <p className="text-xs text-steel-500 mb-3">Visitamos tu planta sin costo y te proponemos la solución adecuada.</p>
-                    <Link
+                    <Link prefetch={false}
                       href="/contacto"
                       onClick={() => setActiveMenu(null)}
                       className="inline-flex items-center gap-1 bg-navy-500 hover:bg-navy-600 text-white px-4 py-2 font-black text-xs uppercase tracking-wide transition-colors"
@@ -472,7 +472,7 @@ export default function Navigation() {
                 <p className="text-steel-400 text-xs">
                   7 servicios de tratamiento de metales · 4 servicios de tratamiento de aguas
                 </p>
-                <Link
+                <Link prefetch={false}
                   href="/servicios"
                   onClick={() => setActiveMenu(null)}
                   className="inline-flex items-center gap-2 bg-navy-500 hover:bg-navy-600 text-white px-5 py-2 font-black text-xs uppercase tracking-wide transition-colors"
@@ -490,13 +490,13 @@ export default function Navigation() {
             <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6">
               <div className="flex items-center justify-between mb-4">
                 <p className="text-[10px] font-black text-steel-400 uppercase tracking-widest">Industrias que atendemos</p>
-                <Link href="/industrias" onClick={() => setActiveMenu(null)} className="text-xs font-black text-navy-500 hover:text-navy-700 uppercase tracking-wide transition-colors">
+                <Link prefetch={false} href="/industrias" onClick={() => setActiveMenu(null)} className="text-xs font-black text-navy-500 hover:text-navy-700 uppercase tracking-wide transition-colors">
                   Ver todas las industrias →
                 </Link>
               </div>
               <div className="grid grid-cols-4 gap-2">
                 {INDUSTRIES.map((ind) => (
-                  <Link
+                  <Link prefetch={false}
                     key={ind.slug}
                     href={`/industrias/${ind.slug}`}
                     onClick={() => setActiveMenu(null)}
@@ -522,7 +522,7 @@ export default function Navigation() {
             <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6">
               <div className="grid grid-cols-3 gap-6">
                 {/* Hub */}
-                <Link
+                <Link prefetch={false}
                   href="/tecnologia"
                   onClick={() => setActiveMenu(null)}
                   className="group bg-steel-50 hover:bg-navy-50 border border-steel-200 hover:border-navy-300 rounded-xl p-5 transition-all flex flex-col"
@@ -546,7 +546,7 @@ export default function Navigation() {
                 </Link>
 
                 {/* coatingAI */}
-                <Link
+                <Link prefetch={false}
                   href="/coatingai"
                   onClick={() => setActiveMenu(null)}
                   className="group bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 hover:border-emerald-300 rounded-xl p-5 transition-all flex flex-col"
@@ -570,7 +570,7 @@ export default function Navigation() {
                 </Link>
 
                 {/* SurfaceOS */}
-                <Link
+                <Link prefetch={false}
                   href="/surfaceos"
                   onClick={() => setActiveMenu(null)}
                   className="group bg-blue-50 hover:bg-blue-100 border border-blue-200 hover:border-blue-300 rounded-xl p-5 transition-all flex flex-col"
@@ -603,7 +603,7 @@ export default function Navigation() {
             <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6">
               <div className="grid grid-cols-3 gap-6">
                 {/* Artículos técnicos */}
-                <Link
+                <Link prefetch={false}
                   href="/recursos"
                   onClick={() => setActiveMenu(null)}
                   className="group bg-steel-50 hover:bg-navy-50 border border-steel-200 hover:border-navy-300 rounded-xl p-5 transition-all flex flex-col"
@@ -627,7 +627,7 @@ export default function Navigation() {
                 </Link>
 
                 {/* Glosario */}
-                <Link
+                <Link prefetch={false}
                   href="/glosario"
                   onClick={() => setActiveMenu(null)}
                   className="group bg-steel-50 hover:bg-navy-50 border border-steel-200 hover:border-navy-300 rounded-xl p-5 transition-all flex flex-col"
@@ -651,7 +651,7 @@ export default function Navigation() {
                 </Link>
 
                 {/* Casos de éxito */}
-                <Link
+                <Link prefetch={false}
                   href="/casos-de-exito"
                   onClick={() => setActiveMenu(null)}
                   className="group bg-steel-50 hover:bg-orange-50 border border-steel-200 hover:border-orange-300 rounded-xl p-5 transition-all flex flex-col"
@@ -697,7 +697,7 @@ export default function Navigation() {
                 <div className="pb-2">
                   {PRODUCTOS_MENU.map((cat) => (
                     <div key={cat.href} className="mb-3">
-                      <Link
+                      <Link prefetch={false}
                         href={cat.href}
                         className="flex items-center gap-2 px-8 py-1.5 text-xs font-black text-navy-600 uppercase tracking-wide"
                         onClick={() => { setMobileOpen(false); setMobileExpanded(null); }}
@@ -705,7 +705,7 @@ export default function Navigation() {
                         {cat.title}
                       </Link>
                       {cat.items.map((item) => (
-                        <Link
+                        <Link prefetch={false}
                           key={item.href}
                           href={item.href}
                           className="block pl-12 pr-6 py-1.5 text-xs text-steel-600 hover:text-navy-600"
@@ -717,7 +717,7 @@ export default function Navigation() {
                     </div>
                   ))}
                   <div className="px-8 pt-2">
-                    <Link href="/productos" className="block text-xs font-black text-navy-500 uppercase underline"
+                    <Link prefetch={false} href="/productos" className="block text-xs font-black text-navy-500 uppercase underline"
                       onClick={() => { setMobileOpen(false); setMobileExpanded(null); }}>
                       Ver catálogo completo →
                     </Link>
@@ -741,7 +741,7 @@ export default function Navigation() {
                 <div className="pb-2">
                   <p className="px-8 py-1 text-[10px] font-black text-navy-400 uppercase tracking-wider">Tratamiento de Metales</p>
                   {SERVICES_METALES.map((svc) => (
-                    <Link key={svc.id} href={`/servicios#${svc.id}`}
+                    <Link prefetch={false} key={svc.id} href={`/servicios#${svc.id}`}
                       className="flex items-center gap-2 pl-10 pr-6 py-1.5 text-xs text-steel-600 hover:text-navy-600"
                       onClick={() => { setMobileOpen(false); setMobileExpanded(null); }}>
                       <EmojiIcon emoji={svc.icon} className="w-3.5 h-3.5 text-steel-500" />
@@ -750,7 +750,7 @@ export default function Navigation() {
                   ))}
                   <p className="px-8 py-1 mt-2 text-[10px] font-black text-navy-400 uppercase tracking-wider">Tratamiento de Aguas</p>
                   {SERVICES_AGUAS.map((svc) => (
-                    <Link key={svc.id} href={`/servicios#${svc.id}`}
+                    <Link prefetch={false} key={svc.id} href={`/servicios#${svc.id}`}
                       className="flex items-center gap-2 pl-10 pr-6 py-1.5 text-xs text-steel-600 hover:text-navy-600"
                       onClick={() => { setMobileOpen(false); setMobileExpanded(null); }}>
                       <EmojiIcon emoji={svc.icon} className="w-3.5 h-3.5 text-steel-500" />
@@ -762,7 +762,7 @@ export default function Navigation() {
             </div>
 
             {/* Sak mobile link */}
-            <Link
+            <Link prefetch={false}
               href="/sak"
               className="block px-6 py-3 text-orange-500 font-black text-sm border-t border-steel-100 uppercase tracking-wide"
               onClick={() => setMobileOpen(false)}
@@ -771,21 +771,21 @@ export default function Navigation() {
             </Link>
 
             {/* Tecnología mobile link */}
-            <Link
+            <Link prefetch={false}
               href="/tecnologia"
               className="block px-6 py-3 text-emerald-600 font-black text-sm border-t border-steel-100"
               onClick={() => setMobileOpen(false)}
             >
               Tecnología
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/coatingai"
               className="block pl-10 pr-6 py-2 text-steel-600 font-bold text-sm"
               onClick={() => setMobileOpen(false)}
             >
               coatingAI
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/surfaceos"
               className="block pl-10 pr-6 py-2 text-steel-600 font-bold text-sm"
               onClick={() => setMobileOpen(false)}
@@ -807,7 +807,7 @@ export default function Navigation() {
               {mobileExpanded === "industrias" && (
                 <div className="pb-2">
                   {INDUSTRIES.map((ind) => (
-                    <Link
+                    <Link prefetch={false}
                       key={ind.slug}
                       href={`/industrias/${ind.slug}`}
                       className="flex items-center gap-2 pl-10 pr-6 py-1.5 text-xs text-steel-600 hover:text-navy-600"
@@ -818,7 +818,7 @@ export default function Navigation() {
                     </Link>
                   ))}
                   <div className="px-8 pt-2">
-                    <Link href="/industrias" className="block text-xs font-black text-navy-500 uppercase underline"
+                    <Link prefetch={false} href="/industrias" className="block text-xs font-black text-navy-500 uppercase underline"
                       onClick={() => { setMobileOpen(false); setMobileExpanded(null); }}>
                       Ver todas las industrias →
                     </Link>
@@ -845,7 +845,7 @@ export default function Navigation() {
                     { label: "Glosario técnico", href: "/glosario", icon: "📖" },
                     { label: "Casos de éxito", href: "/casos-de-exito", icon: "🏭" },
                   ].map((item) => (
-                    <Link
+                    <Link prefetch={false}
                       key={item.href}
                       href={item.href}
                       className="flex items-center gap-2 pl-10 pr-6 py-2 text-sm text-steel-600 hover:text-navy-600"
@@ -864,7 +864,7 @@ export default function Navigation() {
               { label: "Nosotros", href: "/nosotros" },
               { label: "Contacto", href: "/contacto" },
             ].map((item) => (
-              <Link
+              <Link prefetch={false}
                 key={item.label}
                 href={item.href}
                 className="block px-6 py-3 text-steel-800 font-bold text-sm border-t border-steel-100"
@@ -875,7 +875,7 @@ export default function Navigation() {
             ))}
 
             <div className="px-6 pt-4 pb-3 border-t border-steel-200 mt-2">
-              <Link href="/contacto"
+              <Link prefetch={false} href="/contacto"
                 className="block w-full text-center bg-navy-500 text-white px-5 py-3 font-black text-sm uppercase tracking-wide"
                 onClick={() => setMobileOpen(false)}>
                 Cotizar ahora

@@ -40,7 +40,7 @@ export default function CookieBanner() {
           Usamos cookies propias y de terceros (Google Analytics y Microsoft
           Clarity) para mejorar tu experiencia y entender cómo se usa el sitio.
           Consulta nuestro{" "}
-          <Link
+          <Link prefetch={false}
             href="/aviso-privacidad"
             className="text-orange-400 hover:text-orange-300 underline underline-offset-2 font-semibold"
           >

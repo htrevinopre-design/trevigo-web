@@ -175,7 +175,7 @@ export default function QuoteForm() {
               </button>
               <p className="text-steel-400 text-xs text-center sm:text-left">
                 Al enviar aceptas nuestra{" "}
-                <Link href="/aviso-privacidad" className="text-navy-500 hover:underline">
+                <Link prefetch={false} href="/aviso-privacidad" className="text-navy-500 hover:underline">
                   política de privacidad
                 </Link>.
               </p>
